@@ -75,10 +75,6 @@ Open the file [/scripts/Route1.asm](../blob/master/scripts/Route1.asm). At the b
 +       dw EndTrainerBattle
 ```
 
-If you don't care about what's going on here, just skip the next paragraph.
-
-At first, auto text box drawing gets enabled. Then, the first trainer header (defined later in this file) gets loaded into `hl` and the script pointers gets loaded into `de`. `wPalletLakeHouseCurScript` contains the index of the script that will be executed next. `ExecutecurMapScriptInTable` reads this value from `a` and does the execution. If the script pointer index is not being overridden by the script, it will call `CallFunctionInTalbe` (which we used in [an earlier tutorial](Add-an-NPC-that-vanishes-after-a-certain-event)) to increment this value and store it to `a`. That's the reason for the value being loaded back to `[wPalletLakeHouseCurScript]`,
-
 Of course, we want the trainer to talk to us so put in a text pointer next. Remember, trainers go first, so we need to shift everything up by 1 later on.
 
 ```diff
