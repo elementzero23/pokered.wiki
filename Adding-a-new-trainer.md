@@ -59,7 +59,7 @@ db $FF, 3, RATTATA, 4, PIDGEY, 0
 Open the file [/scripts/Route1.asm](../blob/master/scripts/Route1.asm). At the beginning must be the following sections:
 
 ```diff
-+   Route1_Script:
+    Route1_Script:
 -       jp EnableAutoTextBoxDrawing
 +       call EnableAutoTextBoxDrawing
 +       ld hl, Route1TrainerHeaders
